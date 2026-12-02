@@ -1,0 +1,56 @@
+{
+  "period": {
+    "start": "2016-10-31",
+    "end": "2026-09-30"
+  },
+  "basis": "Original historical research ledgers; distinct from bundled synthetic demonstration.",
+  "v1": [
+    {
+      "factor": "MOM20",
+      "total_return": 0.906384117299704,
+      "annual_return": 0.06973379094370677,
+      "annual_volatility": 0.27492257365446915,
+      "sharpe_rf0": 0.38293618086005576,
+      "max_drawdown": -0.5205831025319969
+    },
+    {
+      "factor": "REV20",
+      "total_return": -0.15797979590813793,
+      "annual_return": -0.01780464839600962,
+      "annual_volatility": 0.22567223244759613,
+      "sharpe_rf0": 0.033197240500076046,
+      "max_drawdown": -0.5326341845301559
+    },
+    {
+      "factor": "TR_UMR20",
+      "total_return": 0.09520266616380546,
+      "annual_return": 0.009546413479440503,
+      "annual_volatility": 0.2010360881559465,
+      "sharpe_rf0": 0.14808653921729217,
+      "max_drawdown": -0.45940642685214095
+    },
+    {
+      "factor": "TR_UMR60",
+      "total_return": 0.5972696081504272,
+      "annual_return": 0.05014307204248528,
+      "annual_volatility": 0.19611362155816445,
+      "sharpe_rf0": 0.34773793392208974,
+      "max_drawdown": -0.4171529184331263
+    },
+    {
+      "factor": "TR_UMR120",
+      "total_return": 0.9380595759179247,
+      "annual_return": 0.0715771167117414,
+      "annual_volatility": 0.18967363128418355,
+      "sharpe_rf0": 0.4594977470874139,
+      "max_drawdown": -0.3552838989887639
+    }
+  ],
+  "private_aggregate": {
+    "total_return": 1.395512037197899,
+    "annual_return": 0.095607698149819,
+    "sharpe_rf0": 0.943474194876618,
+    "max_drawdown": -0.2311505186801249
+  },
+  "comparison_note": "Asset universes and portfolio/execution settings differ; differences do not identify a single-module contribution."
+}

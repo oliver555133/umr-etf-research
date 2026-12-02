@@ -1,0 +1,5 @@
+{
+  "synthetic": true,
+  "seed": 2026,
+  "description": "Artificial correlated OHLC paths; business-day calendar, not an exchange calendar; not fitted to historical performance."
+}

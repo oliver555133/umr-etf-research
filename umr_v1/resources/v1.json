@@ -1,0 +1,9 @@
+{
+  "top_n": 10,
+  "listing_years": 1,
+  "min_coverage": 0.98,
+  "commission_bps": 5,
+  "slippage_bps": 5,
+  "initial_cash": 1000000,
+  "evaluation_start": "2020-01-02"
+}

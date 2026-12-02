@@ -1,0 +1,23 @@
+name: V1 research checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m umr_v1 demo --out runs/ci
+      - run: python -m pip install --no-deps .
+      - name: Run installed package outside checkout
+        run: python -c "import subprocess,sys,tempfile,pathlib; p=pathlib.Path(tempfile.mkdtemp()); subprocess.run([sys.executable,'-I','-m','umr_v1','demo','--out',str(p/'result')],cwd=p,check=True)"
+      - run: python scripts/release_check.py
