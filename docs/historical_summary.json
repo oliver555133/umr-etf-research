@@ -46,11 +46,28 @@
       "max_drawdown": -0.3552838989887639
     }
   ],
-  "private_aggregate": {
+  "comparison_note": "Asset universes and portfolio/execution settings differ; differences do not identify a single-module contribution.",
+  "previous_private_aggregate": {
     "total_return": 1.395512037197899,
     "annual_return": 0.095607698149819,
     "sharpe_rf0": 0.943474194876618,
-    "max_drawdown": -0.2311505186801249
+    "max_drawdown": -0.2311505186801249,
+    "status": "Superseded historical version; retained for provenance, not the current main strategy."
   },
-  "comparison_note": "Asset universes and portfolio/execution settings differ; differences do not identify a single-module contribution."
+  "current_research_aggregate": {
+    "source": "reports/UMR_ETF_Research_Report_ZH_v1.pdf",
+    "as_of": "2026-12-06",
+    "total_return": 1.5104,
+    "annual_return": 0.1009,
+    "sharpe_rf0": 0.921,
+    "max_drawdown": -0.1271,
+    "calmar": 0.794,
+    "precision": "Rounded figures disclosed in the public report."
+  },
+  "exploratory_event_aggregate": {
+    "annual_return": 0.115,
+    "sharpe_rf0": 0.978,
+    "max_drawdown": -0.1187,
+    "status": "Exploratory branch; has not replaced the main strategy."
+  }
 }

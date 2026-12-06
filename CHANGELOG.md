@@ -1,5 +1,12 @@
 # Changelog
 
+## Research documentation — 2026-12-06
+
+- Add the 18-page public research report, performance chart and random-selection distribution.
+- Update Chinese and English READMEs with current research findings and scope.
+- Distinguish the 10.09% CAGR main strategy from the exploratory event branch.
+- Keep executable V1 code, dependencies and trading rules unchanged.
+
 ## 0.1.2
 
 - Preserve economically meaningful holdings and trades regardless of adjusted-unit scale.
