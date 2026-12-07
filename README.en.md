@@ -1,8 +1,8 @@
 # ETF UMR Research
 
-**ETF momentum–reversal research: signal selection, macro risk budgeting and cross-asset allocation.**
+**ETF momentum–reversal and cross-asset allocation research | Nearly ten years: 10.09% CAGR and 12.71% maximum drawdown after assumed costs.**
 
-Where do portfolio returns come from: security selection, market timing, or allocation? This repository combines a standalone V1 implementation with a public research report on the subsequent strategy, including module comparisons, return attribution, 1,000 random-selection paths and an exploratory event-aware extension.
+An ETF strategy research project combining UMR relative selection, macro risk budgeting and cross-asset allocation across market cycles from October 2016 to September 2026. This page presents the full strategy and historical performance first, followed by return attribution, validation and exploratory extensions. A standalone V1 baseline is provided for independent use.
 
 [中文](README.md) · [Full report — Chinese PDF](docs/reports/UMR_ETF_Research_Report_ZH_v1.pdf) · [Article — Chinese](https://zhuanlan.zhihu.com/p/2113004828804767787) · [Quick start](#quick-start) · [Data contract](docs/DATA_CONTRACT.md)
 
@@ -14,24 +14,49 @@ Historical evaluation: **2016-10-31 to 2026-09-30**, after assumed transaction c
 |---:|---:|---:|---:|---:|
 | 151.04% | **10.09%** | **−12.71%** | **0.921** | **0.794** |
 
+**Full report:** [ETF Momentum–Reversal Strategy Research: Macro Gating, Cross-Asset Allocation and Event-Aware Risk Adjustment](docs/reports/UMR_ETF_Research_Report_ZH_v1.pdf), Weilei Wu, 2026-12-06, public edition, 18 pages. **The PDF is in Chinese; this README provides the English overview.** It covers module comparisons, asset-level contributions, annual results, parameter sensitivity, random-selection tests and limitations.
+
+The report describes subsequent research; the runnable code retains the independent V1 baseline. Enhanced implementation details remain private. See [results and comparison scope](docs/RESULTS.md).
+
+
 ![Current research equity and drawdown](docs/assets/research_performance.png)
 
 *The strategy includes assumed costs. CSI 1000 and CSI 300 are price-index market references; the return gaps do not identify pure alpha.*
 
-### Main findings
+## Strategy framework
+
+```mermaid
+flowchart LR
+    A[Asset eligibility and exposures] --> B[UMR relative selection]
+    B --> D[Portfolio construction and risk budget]
+    C[Macro credit conditions] --> D
+    D --> E[Cross-asset allocation and cash instruments]
+    E --> F[Month-end signals and next-session execution]
+    F --> G[Cost ledger and performance attribution]
+```
+
+| Module | Role in the strategy |
+|---|---|
+| Candidate assets | Review data eligibility and organize comparable ETF exposures |
+| UMR selection | Interpret historical relative returns using price-risk states |
+| Macro gate | Adjust the A-share risk budget as macro conditions change |
+| Cross-asset allocation | Allocate non-A-share and residual budgets, including defensive cash instruments |
+| Execution and attribution | Execute month-end decisions in the next session and record costs and returns |
+
+## Return sources and module contributions
 
 - **Risk-budget protection comes with opportunity costs.** In the cross-asset framework, adding the macro gate increased CAGR from 8.63% to 10.09% and reduced maximum drawdown magnitude from 31.33% to 12.71%, while missing substantial gains in some rising markets.
 - **Allocation and timing interact.** With the gate enabled, cross-asset allocation lowered CAGR from 10.33% to 10.09%, but reduced maximum drawdown magnitude from 14.38% to 12.71%. Module increments cannot simply be added together.
+## Validation and exploratory extensions
+
+Module comparisons evaluate allocation and risk-budget contributions; parameter perturbations examine local sensitivity; random selection evaluates conditional selection value. These checks support the strategy assessment rather than define the entire project.
+
 - **Profitability alone does not establish selection value.** Across 1,000 random-selection paths sharing the investment framework, median CAGR was 6.73% and the 95th percentile was 9.10%, versus 10.09% for the research strategy. Only four paths matched or exceeded its 0.794 Calmar, giving an empirical upper-tail conditional p-value of approximately 0.005.
 - **Event-aware risk interpretation is exploratory.** The event branch recorded 11.50% CAGR, −11.87% maximum drawdown and 0.978 Sharpe. It has not replaced the main strategy, and its improvement is not attributable to any single event category from these results alone.
 
 ![Annualized returns of random-selection paths](docs/assets/random_selection_cagr.png)
 
 *Random paths share eligibility, macro constraints, portfolio budgets and execution assumptions. The conditional test evaluates joint directional filtering and ranking; it does not isolate ranking alpha or establish the absence of overfitting.*
-
-**Full report:** [ETF Momentum–Reversal Strategy Research: Macro Gating, Cross-Asset Allocation and Event-Aware Risk Adjustment](docs/reports/UMR_ETF_Research_Report_ZH_v1.pdf), Weilei Wu, 2026-12-06, public edition, 18 pages. **The PDF is in Chinese; this README provides the English overview.** It covers module comparisons, asset-level contributions, annual results, parameter sensitivity, random-selection tests and limitations.
-
-The report describes subsequent research; the runnable code retains the independent V1 baseline. Enhanced implementation details remain private. See [results and comparison scope](docs/RESULTS.md).
 
 ### Evaluation assumptions and limitations
 
