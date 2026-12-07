@@ -135,3 +135,7 @@ Matched-window momentum comparisons; temporal stability; execution costs and cap
 The methodology draws on Orient Securities' 2023-07-13 UMR2.0 report. This is an ETF adaptation of its basic true-range weighting idea, not a full replication of every component in the report.
 
 The [Research Evaluation License](LICENSE) permits personal non-commercial research, evaluation and local modification. This is source-available software, not permissively licensed open source. Historical and synthetic results do not promise future returns.
+
+## Discussion and feedback
+
+Thank you for reading this personal research project. Critical feedback on the strategy logic, backtest assumptions and interpretation is welcome through Issues. If you find an omission or error, please describe it and include a reproducible example where possible; I will review it carefully. I also welcome alternative explanations and research experience.
