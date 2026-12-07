@@ -47,6 +47,14 @@ flowchart LR
 
 - **Risk-budget protection comes with opportunity costs.** In the cross-asset framework, adding the macro gate increased CAGR from 8.63% to 10.09% and reduced maximum drawdown magnitude from 31.33% to 12.71%, while missing substantial gains in some rising markets.
 - **Allocation and timing interact.** With the gate enabled, cross-asset allocation lowered CAGR from 10.33% to 10.09%, but reduced maximum drawdown magnitude from 14.38% to 12.71%. Module increments cannot simply be added together.
+![Annual contribution of macro gating](docs/assets/gate_annual_contribution.png)
+
+*Gated minus ungated calendar-year returns; the first and last years are partial years.*
+
+![Cumulative return contributions by asset class](docs/assets/asset_return_contribution.png)
+
+*Accounting contributions are not causal removal effects. Commission is separate; slippage is included in trade P&L.*
+
 ## Validation and exploratory extensions
 
 Module comparisons evaluate allocation and risk-budget contributions; parameter perturbations examine local sensitivity; random selection evaluates conditional selection value. These checks support the strategy assessment rather than define the entire project.
@@ -57,6 +65,14 @@ Module comparisons evaluate allocation and risk-budget contributions; parameter 
 ![Annualized returns of random-selection paths](docs/assets/random_selection_cagr.png)
 
 *Random paths share eligibility, macro constraints, portfolio budgets and execution assumptions. The conditional test evaluates joint directional filtering and ranking; it does not isolate ranking alpha or establish the absence of overfitting.*
+
+![Calmar distribution of random selection](docs/assets/random_selection_calmar.png)
+
+*Main strategy 0.794; random median 0.373 and 95th percentile 0.581.*
+
+![Annual return increment of the event branch](docs/assets/event_annual_increment.png)
+
+*Exploratory branch minus the main strategy; improvements are not uniform across years and the branch has not replaced the main strategy.*
 
 ### Evaluation assumptions and limitations
 
